@@ -121,6 +121,12 @@ h1, h2, h3, h4 {
   animation-play-state: paused;
 }
 
+/* Slider autoplay progress bar (fills in sync with the timer) */
+@keyframes slideProgress {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
 /* Banner slider: Ken Burns slow zoom on the active slide */
 @keyframes kenburns {
   from { transform: scale(1.08); }
@@ -128,6 +134,29 @@ h1, h2, h3, h4 {
 }
 .banner-kenburns {
   animation: kenburns 7s ease-out forwards;
+}
+
+/* Banner image: cinematic brightness-pop + slow zoom entrance (replays per slide) */
+@keyframes bannerImgIn {
+  0%   { transform: scale(1.32); filter: brightness(0.45) saturate(1.3); }
+  18%  { filter: brightness(1) saturate(1); }
+  100% { transform: scale(1.12); filter: brightness(1); }
+}
+.banner-img-active {
+  animation: bannerImgIn 7s ease-out forwards;
+}
+
+/* Category carousel image: blur-in + zoom reveal */
+@keyframes heroImgIn {
+  0%   { transform: scale(1.12); filter: blur(14px); }
+  100% { transform: scale(1); filter: blur(0); }
+}
+.hero-img-active {
+  animation: heroImgIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .banner-img-active, .hero-img-active { animation: none; }
 }
 
 /* Banner text: staggered entrance when its slide becomes active */

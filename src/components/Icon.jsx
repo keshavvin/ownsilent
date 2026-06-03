@@ -26,6 +26,7 @@ const paths = {
   phone: <path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h2l2 5-2 1a11 11 0 005 5l1-2 5 2v2a2 2 0 01-2 2A16 16 0 013 5z" />,
   shieldCheck: <path strokeLinecap="round" strokeLinejoin="round" d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-4z" />,
   menu: <path strokeLinecap="round" d="M4 7h16M4 12h16M4 17h16" />,
+  close: <path strokeLinecap="round" d="M6 6l12 12M18 6L6 18" />,
   support: <path strokeLinecap="round" strokeLinejoin="round" d="M18 8a6 6 0 10-12 0v4M4 13v-1a2 2 0 012-2h1v6H6a2 2 0 01-2-2v-1zm16 0v-1a2 2 0 00-2-2h-1v6h1a2 2 0 002-2v-1zM18 16v1a3 3 0 01-3 3h-3" />,
   refresh: <path strokeLinecap="round" strokeLinejoin="round" d="M4 4v5h5M20 20v-5h-5M19.4 9A8 8 0 006 5.3L4 7m16 10a8 8 0 01-13.4 1.7L4 17" />,
   tag: (

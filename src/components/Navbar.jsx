@@ -52,20 +52,33 @@ export default function Navbar() {
               <Icon name="globe" className="w-4 h-4" strokeWidth={2} /> HK / USD
             </button>
             <a href="#" className="hidden sm:inline-block text-sm font-semibold text-ink hover:text-brand-600 transition px-3 py-2">Login</a>
-            <a href="#" className="btn-sheen inline-flex items-center gap-2 text-sm font-semibold text-white bg-ink hover:bg-brand-600 transition px-4 sm:px-5 py-2.5 rounded-full shadow-soft">Sign Up</a>
-            <button onClick={() => setOpen((v) => !v)} className="lg:hidden grid place-items-center w-10 h-10 rounded-lg border border-slate-200" aria-label="Menu">
-              <Icon name="menu" className="w-5 h-5" strokeWidth={2} />
+            <a href="#" className="btn-sheen hidden sm:inline-flex items-center gap-2 text-sm font-semibold text-white bg-ink hover:bg-brand-600 transition px-4 sm:px-5 py-2.5 rounded-full shadow-soft">Sign Up</a>
+            <button onClick={() => setOpen((v) => !v)} className="lg:hidden grid place-items-center w-10 h-10 rounded-lg border border-slate-200 text-ink" aria-label="Menu" aria-expanded={open}>
+              <Icon name={open ? 'close' : 'menu'} className="w-5 h-5" strokeWidth={2} />
             </button>
           </div>
         </nav>
 
         {/* Mobile menu */}
         {open && (
-          <div className="lg:hidden border-t border-slate-100 bg-white">
-            <div className="px-5 sm:px-6 py-4 flex flex-col gap-1 text-[15px] font-medium text-slate2">
+          <div className="lg:hidden border-t border-slate-100 bg-white shadow-soft">
+            <div className="px-5 sm:px-6 py-4 flex flex-col text-[15px] font-medium text-slate2">
               {navLinks.map((l) => (
-                <a key={l.label} className="py-2.5 hover:text-ink" href={l.href} onClick={() => setOpen(false)}>{l.label}</a>
+                <a key={l.label} className="py-3 border-b border-slate-50 hover:text-ink transition" href={l.href} onClick={() => setOpen(false)}>
+                  {l.label}
+                </a>
               ))}
+              <div className="flex items-center gap-3 pt-4">
+                <a href="#" onClick={() => setOpen(false)} className="flex-1 text-center text-sm font-semibold text-ink border border-slate-200 rounded-full py-2.5 hover:border-brand-600 hover:text-brand-600 transition">
+                  Login
+                </a>
+                <a href="#" onClick={() => setOpen(false)} className="flex-1 text-center text-sm font-semibold text-white bg-ink hover:bg-brand-600 transition rounded-full py-2.5">
+                  Sign Up
+                </a>
+              </div>
+              <button className="mt-4 flex items-center justify-center gap-1.5 text-sm font-medium text-slate2">
+                <Icon name="globe" className="w-4 h-4" strokeWidth={2} /> HK / USD
+              </button>
             </div>
           </div>
         )}

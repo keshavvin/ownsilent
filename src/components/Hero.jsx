@@ -67,7 +67,7 @@ export default function Hero() {
                     src={s.img}
                     alt={s.title}
                     className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${
-                      i === index ? 'opacity-100 banner-kenburns' : 'opacity-0'
+                      i === index ? 'opacity-100 hero-img-active' : 'opacity-0'
                     }`}
                   />
                 ))}
@@ -116,17 +116,31 @@ export default function Hero() {
 
         </div>
 
-        {/* Dots */}
+        {/* Dots with autoplay progress */}
         <div className="flex items-center justify-center gap-2.5 mt-7">
           {slides.map((s, i) => (
             <button
               key={i}
               onClick={() => goTo(i)}
               aria-label={`Show ${s.title}`}
-              className={`h-2 rounded-full transition-all duration-500 ${
-                i === index ? 'w-8 bg-brand-600' : 'w-2 bg-slate-300 hover:bg-slate-400'
+              className={`relative h-2 rounded-full overflow-hidden transition-all duration-500 ${
+                i === index ? 'w-9 bg-slate-200' : 'w-2 bg-slate-300 hover:bg-slate-400'
               }`}
-            />
+            >
+              {i === index && (
+                <span
+                  key={index}
+                  className="absolute inset-y-0 left-0 bg-brand-600 rounded-full"
+                  style={{
+                    animationName: 'slideProgress',
+                    animationDuration: `${AUTOPLAY_MS}ms`,
+                    animationTimingFunction: 'linear',
+                    animationFillMode: 'forwards',
+                    animationPlayState: paused ? 'paused' : 'running',
+                  }}
+                />
+              )}
+            </button>
           ))}
         </div>
       </div>
