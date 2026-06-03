@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eef3fb"/><stop offset="1" stop-color="#d7e6fb"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b2438"/><stop offset="1" stop-color="#33405d"/>
+    </linearGradient>
+    <radialGradient id="lens" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#dbeafe"/><stop offset="0.6" stop-color="#609afa"/><stop offset="1" stop-color="#1d4fd7"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <!-- housing -->
+  <path d="M150 250 Q150 200 220 196 L600 175 Q660 178 650 240 L640 360 Q636 408 575 408 L240 396 Q170 392 162 330 Z"
+        fill="url(#glass)" stroke="#0d1424" stroke-width="4"/>
+  <!-- DRL strip -->
+  <path d="M200 230 L600 208" fill="none" stroke="#93befd" stroke-width="10" stroke-linecap="round"/>
+  <path d="M210 360 L420 368" fill="none" stroke="#609afa" stroke-width="8" stroke-linecap="round" opacity="0.8"/>
+  <!-- projector lenses -->
+  <circle cx="290" cy="300" r="56" fill="url(#lens)" stroke="#0d1424" stroke-width="4"/>
+  <circle cx="290" cy="300" r="26" fill="#eaf2ff"/>
+  <circle cx="470" cy="300" r="56" fill="url(#lens)" stroke="#0d1424" stroke-width="4"/>
+  <circle cx="470" cy="300" r="26" fill="#eaf2ff"/>
+  <!-- small indicators -->
+  <circle cx="585" cy="320" r="16" fill="#f5b740"/>
+  <circle cx="585" cy="278" r="12" fill="#93befd"/>
+</svg>

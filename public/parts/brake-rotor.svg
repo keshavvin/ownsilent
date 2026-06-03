@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eef3fb"/><stop offset="1" stop-color="#d7e6fb"/>
+    </linearGradient>
+    <radialGradient id="disc" cx="0.4" cy="0.35" r="0.85">
+      <stop offset="0" stop-color="#4a566f"/><stop offset="0.6" stop-color="#2c3650"/><stop offset="1" stop-color="#1b2438"/>
+    </radialGradient>
+    <radialGradient id="disc2" cx="0.4" cy="0.35" r="0.85">
+      <stop offset="0" stop-color="#46526b"/><stop offset="1" stop-color="#222c44"/>
+    </radialGradient>
+    <g id="hole"><circle r="12" fill="#0d1424"/></g>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <circle cx="400" cy="300" r="210" fill="url(#disc2)"/>
+  <circle cx="400" cy="300" r="210" fill="none" stroke="#0d1424" stroke-opacity="0.4" stroke-width="4"/>
+  <circle cx="400" cy="300" r="120" fill="none" stroke="#0d1424" stroke-opacity="0.35" stroke-width="2"/>
+  <!-- drilled holes ring -->
+  <use href="#hole" x="550" y="300"/>
+  <use href="#hole" x="521.4" y="211.8"/>
+  <use href="#hole" x="446.4" y="157.4"/>
+  <use href="#hole" x="353.6" y="157.4"/>
+  <use href="#hole" x="278.6" y="211.8"/>
+  <use href="#hole" x="250" y="300"/>
+  <use href="#hole" x="278.6" y="388.2"/>
+  <use href="#hole" x="353.6" y="442.6"/>
+  <use href="#hole" x="446.4" y="442.6"/>
+  <use href="#hole" x="521.4" y="388.2"/>
+  <!-- center hat -->
+  <circle cx="400" cy="300" r="86" fill="#36425f" stroke="#5b6b85" stroke-width="3"/>
+  <circle cx="400" cy="300" r="34" fill="#222c44"/>
+  <circle cx="400" cy="246" r="9" fill="#93befd"/>
+  <circle cx="451.3" cy="283.3" r="9" fill="#93befd"/>
+  <circle cx="431.7" cy="343.7" r="9" fill="#93befd"/>
+  <circle cx="368.3" cy="343.7" r="9" fill="#93befd"/>
+  <circle cx="348.7" cy="283.3" r="9" fill="#93befd"/>
+  <!-- caliper -->
+  <rect x="318" y="92" width="164" height="74" rx="18" fill="#2563eb"/>
+  <rect x="318" y="92" width="164" height="74" rx="18" fill="none" stroke="#1d4fd7" stroke-width="3"/>
+  <circle cx="346" cy="129" r="7" fill="#bfd7fe"/>
+  <circle cx="454" cy="129" r="7" fill="#bfd7fe"/>
+  <text x="400" y="136" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">OWNSILENT</text>
+</svg>

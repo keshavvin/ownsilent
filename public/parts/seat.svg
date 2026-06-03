@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eef3fb"/><stop offset="1" stop-color="#d7e6fb"/>
+    </linearGradient>
+    <linearGradient id="shell" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2a3245"/><stop offset="1" stop-color="#161c2b"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <!-- seat backrest shell -->
+  <path d="M300 110 Q400 86 500 110 Q548 124 548 220 L548 430 Q548 470 508 470 L292 470 Q252 470 252 430 L252 220 Q252 124 300 110 Z"
+        fill="url(#shell)" stroke="#0d1424" stroke-width="5"/>
+  <!-- side bolsters -->
+  <path d="M276 200 Q276 150 320 140 L320 460 L292 460 Q252 460 252 420 Z" fill="#33405d"/>
+  <path d="M524 200 Q524 150 480 140 L480 460 L508 460 Q548 460 548 420 Z" fill="#33405d"/>
+  <!-- center cushion (alcantara) -->
+  <rect x="338" y="170" width="124" height="280" rx="34" fill="#3c4a66"/>
+  <!-- stitching lines -->
+  <path d="M400 180 L400 440" stroke="#93befd" stroke-width="2" stroke-dasharray="6 8" opacity="0.7"/>
+  <path d="M360 210 L360 420" stroke="#93befd" stroke-width="2" stroke-dasharray="6 8" opacity="0.5"/>
+  <path d="M440 210 L440 420" stroke="#93befd" stroke-width="2" stroke-dasharray="6 8" opacity="0.5"/>
+  <!-- harness holes -->
+  <ellipse cx="360" cy="200" rx="16" ry="11" fill="#0d1424"/>
+  <ellipse cx="440" cy="200" rx="16" ry="11" fill="#0d1424"/>
+  <!-- headrest hole -->
+  <rect x="372" y="150" width="56" height="20" rx="10" fill="#0d1424"/>
+  <!-- carbon accent base -->
+  <rect x="300" y="452" width="200" height="22" rx="11" fill="#2563eb"/>
+</svg>

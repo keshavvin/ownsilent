@@ -1,0 +1,165 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  color: #0d1424;
+  background: #f4f7fb;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden; /* contain decorative blur blobs on small screens */
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+@layer components {
+  .eyebrow {
+    letter-spacing: 0.18em;
+  }
+  .gradient-text {
+    background: linear-gradient(90deg, #2563eb, #609afa);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .glass {
+    backdrop-filter: blur(12px);
+  }
+}
+
+/* Hide scrollbar for horizontal sliders */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Scroll reveal (default: fade up) */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+.reveal[data-anim='left']  { transform: translateX(-40px); }
+.reveal[data-anim='right'] { transform: translateX(40px); }
+.reveal[data-anim='scale'] { transform: scale(0.92); }
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1 !important; transform: none !important; transition: none; }
+  .animate-floaty, .animate-marquee, .animate-pulseRing, .animate-spinSlow { animation: none !important; }
+}
+
+/* Animated gradient text */
+.gradient-text-anim {
+  background: linear-gradient(90deg, #2563eb, #609afa, #2563eb);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradientPan 6s ease infinite;
+}
+
+/* Underline grow on nav links */
+.nav-underline {
+  position: relative;
+}
+.nav-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  height: 2px;
+  width: 0;
+  background: #2563eb;
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+.nav-underline:hover::after {
+  width: 100%;
+}
+
+/* Card hover lift */
+.hover-lift {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-6px);
+}
+
+/* Shimmer button sheen */
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+.btn-sheen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+  background-size: 200% 100%;
+  transform: translateX(-100%);
+  transition: transform 0.7s ease;
+}
+.btn-sheen:hover::before {
+  transform: translateX(100%);
+}
+
+/* Pause marquee on hover */
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Banner slider: Ken Burns slow zoom on the active slide */
+@keyframes kenburns {
+  from { transform: scale(1.08); }
+  to { transform: scale(1.18); }
+}
+.banner-kenburns {
+  animation: kenburns 7s ease-out forwards;
+}
+
+/* Banner text: staggered entrance when its slide becomes active */
+@keyframes bannerUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.banner-anim {
+  opacity: 0;
+}
+[data-active='true'] .banner-anim {
+  animation: bannerUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+[data-active='true'] .banner-anim:nth-child(1) { animation-delay: 0.12s; }
+[data-active='true'] .banner-anim:nth-child(2) { animation-delay: 0.22s; }
+[data-active='true'] .banner-anim:nth-child(3) { animation-delay: 0.32s; }
+[data-active='true'] .banner-anim:nth-child(4) { animation-delay: 0.42s; }
+[data-active='true'] .banner-anim:nth-child(5) { animation-delay: 0.52s; }
+[data-active='true'] .banner-anim:nth-child(6) { animation-delay: 0.62s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .banner-kenburns { animation: none; }
+  .banner-anim { opacity: 1; }
+  [data-active='true'] .banner-anim { animation: none; }
+}
+
+/* Video modal transitions */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.94) translateY(12px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}

@@ -1,0 +1,7 @@
+Shared design tokens for the OwnSilent part illustrations (reference only):
+  bg gradient:   #eef3fb -> #d7e6fb
+  metal:         #eef2f8 -> #b9c4d8 -> #7e8ca6
+  ink (part):    #111726 / #1b2438
+  accent (blue): #2563eb
+  highlight:     #93befd
+All files use viewBox 0 0 800 600.
